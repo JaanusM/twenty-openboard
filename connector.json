@@ -1,0 +1,39 @@
+
+{
+  "id": "twenty",
+  "name": "Twenty CRM",
+  "version": "0.1.3",
+  "author": "Javora",
+  "homepage": "https://crm.javora.ee",
+  "run": {
+    "macos": "bin/twenty",
+    "linux": "bin/twenty",
+    "windows": "bin/twenty.exe"
+  },
+  "mode": "on-change",
+  "permissions": [
+    "read",
+    "write-tasks",
+    "links",
+    "create",
+    "network"
+  ],
+  "check": true,
+  "settings": [
+    {
+      "key": "endpoint",
+      "label": "Twenty CRM URL",
+      "type": "url",
+      "default": "https://crm.javora.ee",
+      "required": true
+    },
+    {
+      "key": "api_key",
+      "label": "Twenty API key",
+      "type": "secret",
+      "required": true
+    }
+  ],
+  "project_settings": [],
+  "contract": 1
+}
