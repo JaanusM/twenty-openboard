@@ -29,15 +29,8 @@ else
   fi
 fi
 
-read -r "TWENTY_URL?Twenty URL: " </dev/tty
-if [[ -z "$TWENTY_URL" ]]; then echo "Twenty URL is required."; exit 1; fi
-read -r -s "TWENTY_API_KEY?Twenty API key: " </dev/tty
-echo
-
 "$OPENBOARD_BIN" connector add "$SCRIPT_DIR" --yes
-"$OPENBOARD_BIN" connector set "$CONNECTOR_ID" endpoint "$TWENTY_URL"
-printf '%s' "$TWENTY_API_KEY" | "$OPENBOARD_BIN" connector set "$CONNECTOR_ID" api_key -
-"$OPENBOARD_BIN" connector enable "$CONNECTOR_ID"
-"$OPENBOARD_BIN" connector run "$CONNECTOR_ID"
-
-echo "Twenty/OpenBoard connector installed and configured."
+echo
+echo "Twenty/OpenBoard connector installed."
+echo "Open OpenBoard → Settings → Connectors → Twenty CRM."
+echo "Enter the Twenty URL and API key there, then enable the connector and run Check."

@@ -16,15 +16,8 @@ if (-not (Get-Command openboard -ErrorAction SilentlyContinue)) {
     Write-Error "OpenBoard is not installed or 'openboard' is not on PATH. Install OpenBoard first."
 }
 
-$TwentyUrl = Read-Host "Twenty URL"
-if ([string]::IsNullOrWhiteSpace($TwentyUrl)) { Write-Error "Twenty URL is required." }
-$ApiKey = Read-Host "Twenty API key" -AsSecureString
-$ApiKeyPlain = [System.Net.NetworkCredential]::new("", $ApiKey).Password
-
 & openboard connector add $ScriptDir --yes
-& openboard connector set $ConnectorId endpoint $TwentyUrl
-$ApiKeyPlain | & openboard connector set $ConnectorId api_key -
-& openboard connector enable $ConnectorId
-& openboard connector run $ConnectorId
 
-Write-Host "Twenty/OpenBoard connector installed and configured."
+Write-Host "Twenty/OpenBoard connector installed."
+Write-Host "Open OpenBoard -> Settings -> Connectors -> Twenty CRM."
+Write-Host "Enter the Twenty URL and API key there, then enable the connector and run Check."

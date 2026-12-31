@@ -116,7 +116,7 @@ Or run it directly from PowerShell without cloning:
 irm https://raw.githubusercontent.com/JaanusM/twenty-openboard/main/install-windows.ps1 | iex
 ```
 
-Both scripts ask for the Twenty URL and API key. The key is passed to OpenBoard’s secure credential storage and is not written to this repository.
+Both scripts install the connector and then direct you to OpenBoard’s connector settings. Enter the Twenty URL and API key there; OpenBoard stores the key in its secure credential storage.
 
 ## Synchronization behavior
 
