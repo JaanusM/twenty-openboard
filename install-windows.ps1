@@ -7,8 +7,8 @@ if (-not (Get-Command openboard -ErrorAction SilentlyContinue)) {
     Write-Error "OpenBoard is not installed or 'openboard' is not on PATH. Install OpenBoard first."
 }
 
-$TwentyUrl = Read-Host "Twenty URL [https://crm.javora.ee]"
-if ([string]::IsNullOrWhiteSpace($TwentyUrl)) { $TwentyUrl = "https://crm.javora.ee" }
+$TwentyUrl = Read-Host "Twenty URL"
+if ([string]::IsNullOrWhiteSpace($TwentyUrl)) { Write-Error "Twenty URL is required." }
 $ApiKey = Read-Host "Twenty API key" -AsSecureString
 $ApiKeyPlain = [System.Net.NetworkCredential]::new("", $ApiKey).Password
 

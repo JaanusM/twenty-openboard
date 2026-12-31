@@ -69,7 +69,7 @@ Enter these settings:
 
 | Setting | Value |
 |---|---|
-| Twenty CRM URL | `https://crm.javora.ee` or your Twenty instance URL |
+| Twenty CRM URL | Your Twenty instance URL |
 | API key | The key created in Twenty |
 | Twenty Project ID | The ID of the corresponding Twenty project |
 

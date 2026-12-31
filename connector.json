@@ -4,7 +4,7 @@
   "name": "Twenty CRM",
   "version": "0.1.3",
   "author": "Javora",
-  "homepage": "https://crm.javora.ee",
+  "homepage": "https://github.com/JaanusM/twenty-openboard",
   "run": {
     "macos": "bin/twenty",
     "linux": "bin/twenty",
@@ -24,7 +24,6 @@
       "key": "endpoint",
       "label": "Twenty CRM URL",
       "type": "url",
-      "default": "https://crm.javora.ee",
       "required": true
     },
     {

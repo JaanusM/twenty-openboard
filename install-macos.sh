@@ -10,8 +10,8 @@ if ! command -v openboard >/dev/null 2>&1; then
   exit 1
 fi
 
-read -r "TWENTY_URL?Twenty URL [https://crm.javora.ee]: "
-TWENTY_URL="${TWENTY_URL:-https://crm.javora.ee}"
+read -r "TWENTY_URL?Twenty URL: "
+if [[ -z "$TWENTY_URL" ]]; then echo "Twenty URL is required."; exit 1; fi
 read -r -s "TWENTY_API_KEY?Twenty API key: "
 echo
 
