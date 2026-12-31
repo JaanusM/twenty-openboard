@@ -401,6 +401,31 @@ func writeBackTEST(openboard, endpoint, token, twentyProject, projectKey, projec
 	if err != nil {
 		return err
 	}
+	openProjectID := ""
+	for _, row := range projects {
+		if row["key"] == projectKey {
+			openProjectID, _ = row["id"].(string)
+			break
+		}
+	}
+	if deletionLines, err := exec.Command(openboard, "changes", "--connector", "twenty").Output(); err == nil {
+		for _, line := range strings.Split(strings.TrimSpace(string(deletionLines)), "\n") {
+			var change map[string]any
+			if line == "" || json.Unmarshal([]byte(line), &change) != nil || change["entity"] != "task" || change["op"] != "delete" || change["project_id"] != openProjectID {
+				continue
+			}
+			old, _ := change["old"].(map[string]any)
+			title, _ := old["title"].(string)
+			for _, task := range tasks {
+				if task["projectId"] == twentyProject && task["title"] == title {
+					id, _ := task["id"].(string)
+					if _, err := request("DELETE", endpoint+"/rest/tasks/"+id, token, nil); err != nil {
+						return err
+					}
+				}
+			}
+		}
+	}
 	byTitle := map[string]map[string]any{}
 	for _, task := range tasks {
 		if task["projectId"] == twentyProject {
