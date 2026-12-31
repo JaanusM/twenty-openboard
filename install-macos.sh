@@ -29,9 +29,9 @@ else
   fi
 fi
 
-read -r "TWENTY_URL?Twenty URL: "
+read -r "TWENTY_URL?Twenty URL: " </dev/tty
 if [[ -z "$TWENTY_URL" ]]; then echo "Twenty URL is required."; exit 1; fi
-read -r -s "TWENTY_API_KEY?Twenty API key: "
+read -r -s "TWENTY_API_KEY?Twenty API key: " </dev/tty
 echo
 
 "$OPENBOARD_BIN" connector add "$SCRIPT_DIR" --yes
