@@ -97,11 +97,23 @@ On macOS, install OpenBoard first, then run:
 ./install-macos.sh
 ```
 
+Or run it directly without cloning this repository:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/JaanusM/twenty-openboard/main/install-macos.sh | zsh
+```
+
 On Windows, install OpenBoard first, then run `install-windows.ps1` from PowerShell:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 .\install-windows.ps1
+```
+
+Or run it directly from PowerShell without cloning:
+
+```powershell
+irm https://raw.githubusercontent.com/JaanusM/twenty-openboard/main/install-windows.ps1 | iex
 ```
 
 Both scripts ask for the Twenty URL and API key. The key is passed to OpenBoard’s secure credential storage and is not written to this repository.

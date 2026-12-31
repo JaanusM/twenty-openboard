@@ -4,6 +4,14 @@ set -euo pipefail
 SCRIPT_DIR="${0:A:h}"
 CONNECTOR_ID="twenty"
 
+if [[ ! -f "$SCRIPT_DIR/connector.json" ]]; then
+  TEMP_DIR="$(mktemp -d)"
+  trap 'rm -rf "$TEMP_DIR"' EXIT
+  curl -fsSL "https://github.com/JaanusM/twenty-openboard/archive/refs/heads/main.zip" -o "$TEMP_DIR/twenty-openboard.zip"
+  unzip -q "$TEMP_DIR/twenty-openboard.zip" -d "$TEMP_DIR"
+  SCRIPT_DIR="$TEMP_DIR/twenty-openboard-main"
+fi
+
 if ! command -v openboard >/dev/null 2>&1; then
   echo "OpenBoard is not installed or 'openboard' is not on PATH."
   echo "Install OpenBoard first, then run this script again."
