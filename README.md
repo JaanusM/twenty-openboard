@@ -85,6 +85,23 @@ Connected to Twenty. Project and Task objects discovered.
 
 If the check fails, verify the URL, API key, network access, and that the API key can access both the Project and Task objects.
 
+## Quick setup scripts
+
+On macOS, install OpenBoard first, then run:
+
+```bash
+./install-macos.sh
+```
+
+On Windows, install OpenBoard first, then run `install-windows.ps1` from PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\install-windows.ps1
+```
+
+Both scripts ask for the Twenty URL and API key. The key is passed to OpenBoard’s secure credential storage and is not written to this repository.
+
 ## Synchronization behavior
 
 On `run`, the connector creates or updates each configured project and its tasks through Twenty’s REST API, then returns the synchronized IDs to OpenBoard. Existing records are updated when their Twenty ID is supplied; records without an ID are created.

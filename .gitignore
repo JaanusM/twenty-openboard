@@ -1,0 +1,25 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Go build/cache output
+*.test
+*.prof
+coverage.out
+go.work
+
+# Local secrets and configuration
+.env
+.env.*
+*.local
+*.secret
+
+# Temporary archives and logs
+*.log
+*.zip
+*.tar.gz
+example.json
+
+# The packaged connector binaries in bin/ remain tracked.
