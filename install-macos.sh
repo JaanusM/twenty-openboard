@@ -14,12 +14,12 @@ fi
 
 if command -v openboard >/dev/null 2>&1; then
   OPENBOARD_BIN="$(command -v openboard)"
-elif [[ -x "/Applications/OpenBoard.app/Contents/MacOS/openboard" ]]; then
+elif [[ -f "/Applications/OpenBoard.app/Contents/MacOS/openboard" ]]; then
   OPENBOARD_BIN="/Applications/OpenBoard.app/Contents/MacOS/openboard"
-elif [[ -x "/Applications/OpenBoard.app/Contents/MacOS/OpenBoard" ]]; then
+elif [[ -f "/Applications/OpenBoard.app/Contents/MacOS/OpenBoard" ]]; then
   OPENBOARD_BIN="/Applications/OpenBoard.app/Contents/MacOS/OpenBoard"
 else
-  OPENBOARD_BIN="$(find /Applications "$HOME/Applications" -type f \( -name openboard -o -name OpenBoard \) -perm -111 -print -quit 2>/dev/null || true)"
+  OPENBOARD_BIN="$(find /Applications "$HOME/Applications" -type f \( -name openboard -o -name OpenBoard \) -print -quit 2>/dev/null || true)"
   if [[ -n "$OPENBOARD_BIN" ]]; then
     :
   else
