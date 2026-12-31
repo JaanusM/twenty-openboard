@@ -2,12 +2,16 @@
 
 This connector synchronizes OpenBoard projects and tasks with a Twenty CRM workspace.
 
+It is designed for [OpenBoard](https://github.com/igorsyrbu/openboard).
+
 ## Requirements
 
 - OpenBoard with connector support
 - A reachable Twenty instance
 - A Twenty API key with permission to read metadata and create/update Projects and Tasks
 - Go 1.23 or newer for building the connector
+
+Install OpenBoard from the [OpenBoard repository](https://github.com/igorsyrbu/openboard) before installing this connector.
 
 ## 1. Create a Twenty API key
 
